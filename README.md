@@ -4,6 +4,18 @@ A cat logic puzzle in one HTML file. One cat per row, column and coloured patch,
 
 Open `index.html` in a browser. Add `?test=1` to run the puzzle core tests (`&n=40` sets puzzles per size).
 
+## Build 16
+- Hints teach: they outline the squares that prove the step, circle what to cross off (or the forced cat), and do it on a second tap
+- Draft mode: try cats and marks with nothing checked, then keep or throw away
+- One free Sweep 3 (crosses off three squares) and one free Find a cat per board
+- Levels open on 4x4 and 5x5, and every tenth level is a tricky one
+- Found-cats counter, and a win streak that adds 10% score per win up to double
+- Boards in progress survive a reload or a mode switch (localStorage key windowsillcats.game.v1)
+- Stronger patch colours, about 2.5x further apart, now that patches have no borders
+
+## Build 15
+- No borders between patches, bold white x marks
+
 ## Build 13
 - Straight drags: a drag-to-mark stroke locks to the row or column it sets off along, so drifting sideways or overshooting the edge cannot mark the line next door (Settings switch, on by default; off gives free drawing)
 
