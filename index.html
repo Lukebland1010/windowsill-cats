@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Windowsill Cats">
 <meta name="description" content="A cat logic puzzle. One cat per row, column and patch. No ads, ever.">
 <title>Windowsill Cats</title>
+<meta name="claude:search" content="A cat logic puzzle game. Place one cat in every row, column and coloured patch so that no two cats touch, marking ruled-out squares with an x. Has levels, a daily puzzle, free play, three difficulties, teaching hints, draft mode and a collection of cats to unlock. A star-battle or queens style grid puzzle on a bright coloured board.">
 
 <style>
 /* ===================================================================
@@ -3226,7 +3227,13 @@ $("doImport").onclick = function(){
   flashSet("Imported. " + Object.keys(S.cats).length + " cats restored.");
 };
 $("doReset").onclick = function(){
-  if(!window.confirm("Erase every cat, stat and streak on this device? This cannot be undone.")) return;
+  // Tap twice instead of window.confirm, which embedded pages may block.
+  var btn = this;
+  if(!btn.dataset.armed){
+    btn.dataset.armed = "1"; btn.textContent = "Tap again to erase every cat, stat and streak";
+    setTimeout(function(){ delete btn.dataset.armed; btn.textContent = "Erase everything"; }, 4000);
+    return;
+  }
   try{ localStorage.removeItem(SKEY); }catch(e){}
   S = null; loadState();
   adoptState();
